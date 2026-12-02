@@ -24,6 +24,10 @@ hasn't already passed.
 
 ## Steps
 
+0. **QA-gate pre-flight (non-prototype repos).** Before running `gh pr create`, check whether the repo declares `Repo mode: prototype` in `CLAUDE.md` or `AGENTS.md`. If it does not:
+   - Compass projects (`pm-config.md` mentions Compass): confirm `~/.claude/qa-gates/<branch-with-slashes-as-__>.gate` exists, is <24h old, and contains `QA-GATE: PASS branch=<branch> task=TASK-<n> report=https://...` (or a vault fallback run note with `COMPASS-UNAVAILABLE:`).
+   - Non-Compass repos: confirm a recent (<24h) `Products/*/Runs/*.md` note contains `QA-GATE: PASS branch=<branch>`.
+   - If the marker is missing, run `pr-checklist` / QA to completion first instead of calling `gh pr create` and tripping the `require-qa-before-pr.sh` hook.
 1. **Survey.** Run in parallel: `git status`, `git diff` (staged + unstaged),
    `git log --oneline -10`, and check whether the branch tracks a remote.
 2. **Commit if there are unstaged/staged changes.** Stage specific files

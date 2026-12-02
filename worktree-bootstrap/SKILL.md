@@ -13,6 +13,8 @@ The `worktree-bootstrap` command and bootstrap/cleanup workflow are harness-neut
 
 ## Bootstrap
 
+> **Worktree path isolation:** Once inside a git worktree (`.claude/worktrees/*` or `~/.geode/worktrees/*`), run all shell/file commands against `$PWD` or relative paths — never `cd` into or target the parent repo checkout.
+
 Fresh git worktrees miss several pieces the main checkout has:
 
 - **No `node_modules`** — worktrees share git objects but not dependencies.
